@@ -20,14 +20,15 @@ Centralized visual assets for all Crucible products. Single source of truth — 
 
 ### Categories
 
-| Category        | Description                                                                         |
-|-----------------|-------------------------------------------------------------------------------------|
-| `forge/`        | Forge CLI — AI dev environment tool                                                 |
-| `platform/`     | AI resource lifecycle platform (skills, specimens, resources)                       |
-| `ember/`        | Ember — AI observability and analytics                                              |
-| `crucible/`     | Crucible-wide assets (ecosystem, product phases, etc.)                              |
-| `factory-loop/` | Crucible delivery loop ([factory-loop](https://github.com/crucibledx/factory-loop)) |
-| `branding/`     | Logos, wordmarks, icons, color references                                           |
+| Category         | Description                                                                         |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| `forge/`         | Forge CLI — resource sync for coding harnesses                                      |
+| `platform/`      | Forge Skills Starter — resource development and testing                             |
+| `ember/`         | Ember — OpenTelemetry for coding agents                                             |
+| `crucible/`      | Crucible-wide assets (ecosystem, product phases, etc.)                              |
+| `factory-loop/`  | Crucible delivery loop ([factory-loop](https://github.com/crucibledx/factory-loop)) |
+| `slack-bridge/`  | Tundish Slack bridge assets                                                         |
+| `branding/`      | Logos, wordmarks, icons, color references                                           |
 
 ### Asset Types
 
@@ -58,12 +59,12 @@ For dark/light theme switching in GitHub READMEs, use `<picture>`:
 </picture>
 ```
 
-For sites with built-in CSS inversion (like the Crucible website), reference `light/` only — the site handles dark mode via CSS `filter: invert(1) hue-rotate(180deg)`.
+For diagram SVGs on sites with built-in CSS inversion (like the Crucible website), reference `light/` only — the site handles their dark mode via CSS `filter: invert(1) hue-rotate(180deg)`.
 
 For immutable references, use a tag:
 
 ```markdown
-![diagram](https://github.com/crucibledx/assets/raw/v3/platform/diagrams/light/platform-flow.svg)
+![diagram](https://github.com/crucibledx/assets/raw/v1/platform/diagrams/platform-flow.svg)
 ```
 
 ### Linking a diagram from an unmerged assets PR
@@ -89,7 +90,7 @@ commits. It never picks up later fixes, though, so switch it to `main` in a foll
 unless that page should stay pinned.
 
 Use the `github.com/crucibledx/assets/raw/...` form, not `raw.githubusercontent.com`, for both. For files in Git LFS
-(GIF, PNG, JPG, WebP, MP4), `raw.githubusercontent.com` returns the LFS pointer text instead of the file.
+(GIF, PNG, JPG, JPEG, WebP, MP4), `raw.githubusercontent.com` returns the LFS pointer text instead of the file.
 
 ## Versioning
 
@@ -176,7 +177,7 @@ Run `scripts/test-svg-pipeline.sh` to verify repeat-pass idempotence, inline HTM
 
 **Convention over configuration** — just drop your source file in the right place:
 
-1. Pick the category (`forge/`, `platform/`, `ember/`, `crucible/`, `factory-loop/`, `branding/`)
+1. Pick the category (`forge/`, `platform/`, `ember/`, `crucible/`, `factory-loop/`, `slack-bridge/`, `branding/`)
 2. Pick the asset type (`diagrams/`, `demos/`)
 3. Drop the source file (`.drawio`, `.tape`)
 4. Export/generate light outputs (script or manual, see above)
@@ -187,7 +188,7 @@ Run `scripts/test-svg-pipeline.sh` to verify repeat-pass idempotence, inline HTM
 
 ## Git LFS
 
-Heavy binary outputs (`.gif`, `.png`, `.jpg`, `.mp4`) are tracked via Git LFS. This is configured in `.gitattributes` and works transparently — just commit as usual.
+Heavy binary outputs (`.gif`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.mp4`) are tracked via Git LFS. This is configured in `.gitattributes` and works transparently — just commit as usual.
 
 ## Prerequisites
 
